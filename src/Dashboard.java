@@ -41,7 +41,7 @@ public class Dashboard extends JFrame {
         JButton btnBilling = createModuleButton("Billing Records");
         JButton btnLogout = createModuleButton("Logout");
 
-        btnRooms.addActionListener(e -> showPlaceholder("Rooms"));
+        btnRooms.addActionListener(e -> new RoomsFrame().setVisible(true));
         btnGuests.addActionListener(e -> showPlaceholder("Guests"));
         btnReservations.addActionListener(e -> showPlaceholder("Reservations"));
         btnCheckInOut.addActionListener(e -> showPlaceholder("Check-in / Check-out"));

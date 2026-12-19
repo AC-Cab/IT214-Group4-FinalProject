@@ -43,9 +43,9 @@ public class Dashboard extends JFrame {
 
         btnRooms.addActionListener(e -> new RoomsFrame().setVisible(true));
         btnGuests.addActionListener(e -> new GuestsFrame().setVisible(true));
-        btnReservations.addActionListener(e -> showPlaceholder("Reservations"));
+        btnReservations.addActionListener(e -> new ReservationsFrame().setVisible(true));
         btnCheckInOut.addActionListener(e -> new CheckInOutFrame().setVisible(true));       
-        btnBilling.addActionListener(e -> showPlaceholder("Billing Records"));
+        btnBilling.addActionListener(e -> new BillingFrame().setVisible(true));        
         btnLogout.addActionListener(e -> {
             int confirm = JOptionPane.showConfirmDialog(this,
                     "Are you sure you want to logout?",
@@ -75,7 +75,4 @@ public class Dashboard extends JFrame {
         return btn;
     }
 
-    private void showPlaceholder(String module) {
-        JOptionPane.showMessageDialog(this, module + " module coming next!");
-    }
 }

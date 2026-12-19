@@ -42,9 +42,9 @@ public class Dashboard extends JFrame {
         JButton btnLogout = createModuleButton("Logout");
 
         btnRooms.addActionListener(e -> new RoomsFrame().setVisible(true));
-        btnGuests.addActionListener(e -> showPlaceholder("Guests"));
+        btnGuests.addActionListener(e -> new GuestsFrame().setVisible(true));
         btnReservations.addActionListener(e -> showPlaceholder("Reservations"));
-        btnCheckInOut.addActionListener(e -> showPlaceholder("Check-in / Check-out"));
+        btnCheckInOut.addActionListener(e -> new CheckInOutFrame().setVisible(true));       
         btnBilling.addActionListener(e -> showPlaceholder("Billing Records"));
         btnLogout.addActionListener(e -> {
             int confirm = JOptionPane.showConfirmDialog(this,

@@ -1,63 +1,81 @@
-import javax.swing.*;
 import java.awt.*;
+import javax.swing.*;
 
 public class Dashboard extends JFrame {
 
+    private String currentUser;
+    private String currentRole;
+
     public Dashboard() {
-        setTitle("Hotel Reservation Management System");
+        this("Hotel Administrator", "Admin");
+    }
+
+    public Dashboard(String fullName, String role) {
+        this.currentUser = fullName;
+        this.currentRole = role;
+
+        setTitle("Dashboard - Hotel Reservation System");
         setSize(800, 500);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        JPanel panel = new JPanel(new BorderLayout(10, 10));
-        panel.setBorder(
-            BorderFactory.createEmptyBorder(20, 20, 20, 20)
-        );
+        JPanel mainPanel = new JPanel(new BorderLayout(15, 15));
+        mainPanel.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
 
-        JLabel title = new JLabel(
-            "HOTEL RESERVATION MANAGEMENT SYSTEM",
-            SwingConstants.CENTER
-        );
-        title.setFont(new Font("Arial", Font.BOLD, 22));
+        // Header
+        JPanel headerPanel = new JPanel(new BorderLayout());
+        JLabel lblTitle = new JLabel("HOTEL RESERVATION MANAGEMENT SYSTEM", SwingConstants.CENTER);
+        lblTitle.setFont(new Font("SansSerif", Font.BOLD, 20));
+        JLabel lblWelcome = new JLabel("Welcome, " + currentUser + " (" + currentRole + ")", SwingConstants.CENTER);
+        lblWelcome.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        headerPanel.add(lblTitle, BorderLayout.NORTH);
+        headerPanel.add(lblWelcome, BorderLayout.SOUTH);
+        mainPanel.add(headerPanel, BorderLayout.NORTH);
 
-        JLabel welcome = new JLabel(
-            "Welcome, Admin!",
-            SwingConstants.CENTER
-        );
-        welcome.setFont(new Font("Arial", Font.PLAIN, 18));
+        // Module Buttons
+        JPanel gridPanel = new JPanel(new GridLayout(3, 2, 15, 15));
+        JButton btnRooms = createModuleButton("Manage Rooms");
+        JButton btnGuests = createModuleButton("Manage Guests");
+        JButton btnReservations = createModuleButton("Reservations");
+        JButton btnCheckInOut = createModuleButton("Check-in / Check-out");
+        JButton btnBilling = createModuleButton("Billing Records");
+        JButton btnLogout = createModuleButton("Logout");
 
-        JPanel menuPanel = new JPanel(new GridLayout(2, 2, 15, 15));
+        btnRooms.addActionListener(e -> showPlaceholder("Rooms"));
+        btnGuests.addActionListener(e -> showPlaceholder("Guests"));
+        btnReservations.addActionListener(e -> showPlaceholder("Reservations"));
+        btnCheckInOut.addActionListener(e -> showPlaceholder("Check-in / Check-out"));
+        btnBilling.addActionListener(e -> showPlaceholder("Billing Records"));
+        btnLogout.addActionListener(e -> {
+            int confirm = JOptionPane.showConfirmDialog(this,
+                    "Are you sure you want to logout?",
+                    "Confirm Logout",
+                    JOptionPane.YES_NO_OPTION);
+            if (confirm == JOptionPane.YES_OPTION) {
+                new Login().setVisible(true);
+                dispose();
+            }
+        });
 
-        JButton roomsButton = new JButton("Manage Rooms");
-        JButton guestsButton = new JButton("Manage Guests");
-        JButton reservationsButton = new JButton("Reservations");
-        JButton billingButton = new JButton("Billing Records");
+        gridPanel.add(btnRooms);
+        gridPanel.add(btnGuests);
+        gridPanel.add(btnReservations);
+        gridPanel.add(btnCheckInOut);
+        gridPanel.add(btnBilling);
+        gridPanel.add(btnLogout);
 
-        menuPanel.add(roomsButton);
-        menuPanel.add(guestsButton);
-        menuPanel.add(reservationsButton);
-        menuPanel.add(billingButton);
+        mainPanel.add(gridPanel, BorderLayout.CENTER);
+        add(mainPanel);
+    }
 
-        roomsButton.addActionListener(e ->
-            JOptionPane.showMessageDialog(this, "Rooms module coming soon!")
-        );
+    private JButton createModuleButton(String text) {
+        JButton btn = new JButton(text);
+        btn.setFont(new Font("SansSerif", Font.BOLD, 16));
+        btn.setFocusPainted(false);
+        return btn;
+    }
 
-        guestsButton.addActionListener(e ->
-            JOptionPane.showMessageDialog(this, "Guests module coming soon!")
-        );
-
-        reservationsButton.addActionListener(e ->
-            JOptionPane.showMessageDialog(this, "Reservations module coming soon!")
-        );
-
-        billingButton.addActionListener(e ->
-            JOptionPane.showMessageDialog(this, "Billing module coming soon!")
-        );
-
-        panel.add(title, BorderLayout.NORTH);
-        panel.add(welcome, BorderLayout.CENTER);
-        panel.add(menuPanel, BorderLayout.SOUTH);
-
-        add(panel);
+    private void showPlaceholder(String module) {
+        JOptionPane.showMessageDialog(this, module + " module coming next!");
     }
 }
